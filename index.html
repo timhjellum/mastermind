@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="./images/icon.svg">
+    <link rel="shortcut icon" href="./images/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png">
-<link rel="manifest" href="./site.webmanifest">
-<meta name="msapplication-TileColor" content="#000000">
-<meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-title" content="Mastermind">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="theme-color" content="#0b1220">
     <title>MASTERMIND</title>
 </head>
 
@@ -21,8 +21,8 @@
                 <span>CASE FILE // MM-2601</span>
                 <span id="clockLine">STATUS: ACTIVE</span>
             </div>
-            <h1>MASTER<span>MIND</span></h1>
-            <div class="subtitle">The Codemaker has sealed a 4-peg sequence. Break it before you run out of attempts.</div>
+            <h1>MASTERMIND</h1>
+            <p class="subtitle">The Codemaker has sealed a 4-peg sequence. Break it before you run out of attempts.</p>
         </header>
 
         <div class="status">
@@ -44,8 +44,10 @@
 
             <div class="btn-row">
                 <button class="action" id="submitBtn" disabled>Lock In Guess</button>
-                <button class="action" id="clearBtn">Clear Row</button>
-                <button class="action" id="newGameBtn">New Case</button>
+                <span>
+                    <button class="action" id="clearBtn">Clear Row</button>
+                    <button class="action" id="newGameBtn">New Case</button>
+                </span>
             </div>
 
             <div class="legend">
@@ -53,6 +55,64 @@
                 <div class="legend-item"><span class="pin white"></span> right color, wrong slot</div>
             </div>
         </div>
+
+        <section class="logic" id="logic" aria-label="Codemaker logic">
+            <div class="logic-head">
+                <div>
+                    <div class="logic-kicker">Evidence // Codemaker logic</div>
+                    <h2>evaluate(<span>guess</span>)</h2>
+                </div>
+                <div class="logic-tools">
+                    <span class="logic-state" id="logicState" aria-live="polite">IDLE</span>
+                    <div class="speed" id="logicSpeed" role="group" aria-label="Playback speed">
+                        <button type="button" data-speed="slow">Slow</button>
+                        <button type="button" data-speed="normal">Normal</button>
+                        <button type="button" data-speed="fast">Fast</button>
+                    </div>
+                    <button type="button" class="logic-skip" id="logicSkip">Skip &raquo;</button>
+                </div>
+            </div>
+
+            <p class="logic-note" id="logicNote"></p>
+
+            <div class="logic-grid">
+                <div class="tape">
+                    <div class="tape-row">
+                        <span class="tape-label">GUESS</span>
+                        <div class="tape-cells" id="tapeGuess"></div>
+                    </div>
+                    <div class="tape-row">
+                        <span class="tape-label">SECRET</span>
+                        <div class="tape-cells" id="tapeSecret"></div>
+                    </div>
+                    <div class="tally">
+                        <span>BLACK<b id="tallyBlack">&ndash;</b></span>
+                        <span>WHITE<b id="tallyWhite">&ndash;</b></span>
+                    </div>
+                </div>
+                <div class="code" id="logicCode" aria-label="Scoring code"></div>
+            </div>
+
+            <div class="trace-wrap" id="traceWrap">
+                <table class="trace">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>State</th>
+                            <th>Slot</th>
+                            <th>Guess</th>
+                            <th>Secret</th>
+                            <th>Result</th>
+                            <th>B</th>
+                            <th>W</th>
+                        </tr>
+                    </thead>
+                    <tbody id="traceBody"></tbody>
+                </table>
+            </div>
+
+            <div class="logic-log" id="logicLog" aria-live="polite"></div>
+        </section>
     </div>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GRS0JMB0V6"></script>
 <script>
