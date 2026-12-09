@@ -1,5 +1,4 @@
 :root {
-
   --ink: #0b1220;
   --panel: #101a2e;
   --panel-line: #233052;
@@ -10,10 +9,44 @@
   --red: #d32f2f; // E8637A;
   --cyan: #1976d2; // 4FD8E0;
   --peg-glow: 0 0 12px currentColor;
-  --stripe-6: rgba(56, 142, 60, 0.55);
-  --stripe-6-alt: rgba(56, 142, 60, 0.25);
-  --stripe-5: rgba(211, 47, 47, 0.55);
-  --stripe-5-alt: rgba(211, 47, 47, 0.25);
+}
+
+/* Standard Firefox & Modern Browsers */
+.trace-wrap,
+.logic-log {
+  scrollbar-width: thin;
+  scrollbar-color: var(--panel-line) var(--ink); /* thumb | track */
+  //}
+
+  /* Chrome, Edge, Safari */
+  &::-webkit-scrollbar,
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track,
+  &::-webkit-scrollbar-track {
+    background: var(--ink);
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb,
+  &::-webkit-scrollbar-thumb {
+    background: var(--panel-line);
+    border-radius: 4px;
+    border: 1px solid var(--ink);
+  }
+
+  &::-webkit-scrollbar-thumb:hover,
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--dim);
+  }
+
+  &::-webkit-scrollbar-corner,
+  &::-webkit-scrollbar-corner {
+    background: var(--ink);
+  }
 }
 
 @keyframes fadeInUp {
@@ -21,8 +54,27 @@
     opacity: 0;
     transform: translateY(0.5em);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+*,
+*:after,
+*:before {
+  box-sizing: border-box;
+}
+/* Hide scrollbar on the main document while keeping scroll behavior */
+html,
+body {
+  scrollbar-width: none; /* Firefox & modern standards */
+  -ms-overflow-style: none; /* Legacy Edge / IE */
+  //}
+
+  &::-webkit-scrollbar,
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
   }
 }
